@@ -125,7 +125,7 @@ def graficoLT(nomefile):
 
   plt.savefig("Grafico_Leadtime.png")
 
-graficoLT("ordini_fornitori.csv")
+# graficoLT("ordini_fornitori.csv")
 
 """**AGGIUNTA**
 
@@ -139,13 +139,9 @@ def lt_ideale(nomefile, range_consegna=10):
     # Aggiungiamo una stringa che chiede all'utente quale dovrebbe essere il range dei giorni di consegna
     # e stampiamo tutti gli ordini che superano il numero inserito
     ordini_supero_range = []
-    n = input("Inserisci il numero di giorni in cui pensi che gli ordini debbano essere consegnati: ")
-
-    # Ci andiamo ad assicurare che l'utente abbia inserito un numero valido
-    if not n.isdigit():  # Se non avviene segnaliamo l'errore
+    n = str(range_consegna)
+    if not n.isdigit():
         print("Il numero inserito non è valido!")
-
-    # Altrimenti convertiamo la 'str' in 'int' per renderla utile in seguito
     else:
         range_consegna = int(n)
 
@@ -199,7 +195,7 @@ def raggFornitore(nomefile):
         fornitori_analisi[fornitore]['lead_time'].append(lead)
         fornitori_analisi[fornitore]['somma_costototale'] += costo_totale_ordine
     Lista_completa = []
-    s = input("Scrivi 'Stampa', se vuoi stampare il file, altrimenti scrivi 'No'\n")
+    s = "No"
     # Con questo for invece prendiamo le informazioni ottenute precedentemente e inserite nella lista,
     # per poi creare le variabili da stampare in output come da consegna
     for fornitore in fornitori_analisi:
@@ -416,11 +412,11 @@ def graficoLT_spesa(nomefile):
   plt.savefig("Grafico_Leadtime_Spesa_Scatter_Colori_Legenda.png") # Nome del file modificato per riflettere le nuove funzionalità
   # plt.close() # Lascia commentato o rimuovi se l'utente vuole vederlo nel notebook
 
-graficoLT_spesa("ordini_fornitori.csv") # Chiama la funzione corretta
+# graficoLT_spesa("ordini_fornitori.csv") # Chiama la funzione corretta
 
 """6. REPORT FINALE"""
 
-pip install reportlab
+# pip install reportlab
 
 def report(nomefile):
 
@@ -542,4 +538,7 @@ def report(nomefile):
     print("✓ Report generato: Report_ORDINI_E_FORNITORI.pdf")
 
 
-report("ordini_fornitori.csv")
+if __name__ == "__main__":
+    graficoLT("ordini_fornitori.csv")
+    graficoLT_spesa("ordini_fornitori.csv")
+    report("ordini_fornitori.csv")
